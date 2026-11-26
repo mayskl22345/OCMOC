@@ -1,28 +1,4 @@
-"""
-ARGUS: дообучение готовой нейросети на новых данных + выгрузка весов для ESP32-C3.
 
-Что делает:
-  1. Берёт готовые argus_ppm_model.joblib и argus_scaler.joblib (ваши веса).
-  2. Скейлер НЕ пересчитывается (иначе старые веса станут бессмысленными).
-  3. Дообучает сеть на НОВЫХ данных с лабораторными метками (титрование)
-     вместе со СТАРЫМИ данными (чтобы сеть не "забыла" прошлое).
-  4. Проверяет на тестовой части: сохраняет результат только если стало не хуже.
-  5. Пишет argus_weights.h для скетча и сверяет C-формулу с sklearn.
-
-Запуск:
-    python train_finetune.py
-    python train_finetune.py --new new_data.csv --lr 1e-4 --epochs 400
-
-Формат new_data.csv (первая строка - заголовки):
-    gas_raw_clean,temp_c,humidity_pct,lab_molar_mol_l
-    62.4,25.8,55.1,6.02e-4
-  gas_raw_clean : значение в шкале Nano 0-1023 (на ESP это ADC10eq из Serial)
-  lab_molar_mol_l : результат титрования, моль/л
-  вместо lab_molar_mol_l можно дать log_ppm (log10 от PPM).
-
-ВАЖНО: колонки ppm / molar_mol_l из argus_live_dataset.csv - это ответы самой
-нейросети, а не лаборатории. Обучать на них нельзя.
-"""
 import argparse
 import os
 import shutil
