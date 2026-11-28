@@ -31,7 +31,7 @@
 // ---------- Физика датчика (как в live_argus.py) ----------
 #define VCC_SENSOR  5.0f
 #define DIV_RATIO   2.0f         // делитель 100к + 100к
-#define RL_KOHM     10f
+#define RL_KOHM     10.0f
 #define R0_KOHM     76.8f
 
 // Xlog "свежего" состояния в обучающих данных (ADC ~ 60 по шкале Nano).
